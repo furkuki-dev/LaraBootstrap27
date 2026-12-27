@@ -1,53 +1,63 @@
 #import <UIKit/UIKit.h>
-#import "LB27Installer.h"
+#import "JB27Installer.h"
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 @property (strong, nonatomic) UIWindow *window;
 @end
 
 @interface RootVC : UIViewController
-@property (nonatomic, strong) UITextView *log;
+@property (nonatomic, strong) UITextView *logView;
 @end
 
 @implementation RootVC
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"LaraBootstrap27";
+    self.title = @"Bootstrap27";
     self.view.backgroundColor = UIColor.systemBackgroundColor;
-    self.log = [UITextView new];
-    self.log.editable = NO;
-    self.log.font = [UIFont monospacedSystemFontOfSize:11 weight:UIFontWeightRegular];
-    self.log.translatesAutoresizingMaskIntoConstraints = NO;
-    [self.view addSubview:self.log];
-    UIButton *b = [UIButton buttonWithType:UIButtonTypeSystem];
-    [b setTitle:@"Install / Seed Bootstrap" forState:UIControlStateNormal];
-    b.translatesAutoresizingMaskIntoConstraints = NO;
-    [b addTarget:self action:@selector(go) forControlEvents:UIControlEventTouchUpInside];
-    [self.view addSubview:b];
-    UILayoutGuide *g = self.view.safeAreaLayoutGuide;
+
+    UIButton *btn = [UIButton buttonWithType:UIButtonTypeSystem];
+    [btn setTitle:@"Install Bootstrap" forState:UIControlStateNormal];
+    btn.translatesAutoresizingMaskIntoConstraints = NO;
+    [btn addTarget:self action:@selector(install) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:btn];
+
+    self.logView = [UITextView new];
+    self.logView.editable = NO;
+    self.logView.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
+    self.logView.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:self.logView];
+
+    UILayoutGuide *s = self.view.safeAreaLayoutGuide;
     [NSLayoutConstraint activateConstraints:@[
-        [b.topAnchor constraintEqualToAnchor:g.topAnchor constant:12],
-        [b.leadingAnchor constraintEqualToAnchor:g.leadingAnchor constant:16],
-        [self.log.topAnchor constraintEqualToAnchor:b.bottomAnchor constant:8],
-        [self.log.leadingAnchor constraintEqualToAnchor:g.leadingAnchor],
-        [self.log.trailingAnchor constraintEqualToAnchor:g.trailingAnchor],
-        [self.log.bottomAnchor constraintEqualToAnchor:g.bottomAnchor],
+        [btn.topAnchor constraintEqualToAnchor:s.topAnchor constant:16],
+        [btn.centerXAnchor constraintEqualToAnchor:s.centerXAnchor],
+        [self.logView.topAnchor constraintEqualToAnchor:btn.bottomAnchor constant:12],
+        [self.logView.leadingAnchor constraintEqualToAnchor:s.leadingAnchor],
+        [self.logView.trailingAnchor constraintEqualToAnchor:s.trailingAnchor],
+        [self.logView.bottomAnchor constraintEqualToAnchor:s.bottomAnchor],
     ]];
-    self.log.text = @"Standalone shell stages bootstrap under Documents/LaraJB.\n"
-                     "Full /var/jb path requires in-process Lara (see docs/HOOK_LARA.md).\n";
+
+    self.logView.text =
+        @"Bootstrap27 — rootless prefix installer\n"
+        "Needs live KRW session + sandbox escape in-process for /var/jb.\n"
+        "Without that, installs under /var/mobile/jb.\n"
+        "Optional: Documents/bootstrap.tar (Procursus rootless ustar)\n";
 }
-- (void)go {
+
+- (void)install {
     NSString *err = nil;
-    BOOL ok = LB27InstallBootstrap(nil, YES, &err);
-    self.log.text = [self.log.text stringByAppendingFormat:@"\n%@ %@\nprefix=%@\n",
-                     ok ? @"OK" : @"FAIL", err ?: @"", LB27ActivePrefix() ?: @"(nil)"];
+    BOOL ok = JB27Install(nil, nil, &err);
+    self.logView.text = [self.logView.text stringByAppendingFormat:
+        @"\n[%@] %@\nPREFIX=%@\n",
+        ok ? @"OK" : @"FAIL", err ?: @"", JB27Prefix() ?: @"(nil)"];
 }
 @end
 
 @implementation AppDelegate
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+- (BOOL)application:(UIApplication *)app didFinishLaunchingWithOptions:(NSDictionary *)opts {
     self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    self.window.rootViewController = [[UINavigationController alloc] initWithRootViewController:[RootVC new]];
+    self.window.rootViewController =
+        [[UINavigationController alloc] initWithRootViewController:[RootVC new]];
     [self.window makeKeyAndVisible];
     return YES;
 }

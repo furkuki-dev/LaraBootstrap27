@@ -7,14 +7,14 @@
   "carrier": "socket",
   "capabilities": {
     "krw": true,
-    "sbx_escape": true,
-    "vfs": true,
-    "remote_call_springboard": true,
+    "sandbox_escape": true,
+    "vfs_write": true,
+    "remote_call": true,
     "ucred_write": false
   },
   "bootstrap": {
     "preferred_prefix": "/var/jb",
-    "fallback_prefix": "/var/mobile/Documents/LaraJB",
-    "mode": "rootless-vfs"
+    "fallback_prefix": "/var/mobile/jb",
+    "style": "rootless"
   }
 }

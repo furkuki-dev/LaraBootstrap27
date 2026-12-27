@@ -1,28 +1,26 @@
 # STATUS
 
-## Why not copy TrollInstallerBlack bootstrap
+## In scope
 
-TrollInstallerBlack on 17.x:
+- Rootless prefix creation
+- ustar extract of `bootstrap.tar`
+- Minimal seed if no tar present
+- Generic VFS write hook (`JB27_HAS_VFS`) when linked against a VFS layer
+- POSIX fallback under mobile-writable paths
 
-1. DarkSword KRW
-2. **PE writes ucred** → real root
-3. Free write anywhere → extract tar → Tips helper → TrollStore
+## Out of scope
 
-On **27.0.1** step 2 is blocked (RO). So bootstrap must be **rootless + VFS/SBX only**.
+- Kernel exploit / KRW acquisition
+- AMFI / CoreTrust bypass
+- TrollStore / Tips helper install
+- launchd persistence after reboot
+- Classic `uid=0` via credential structure writes (blocked on 27.x RO regions)
 
-## Success criteria for this repo
+## Success bar
 
-**Minimum (always):**
-- Bootstrap archive staged
-- Extracted under Documents / optional `/var/jb` if available
-- Log of every vfs write result
-
-**Target (device-dependent):**
-- `/var/jb/usr/bin` populated
-- `dpkg` / `sh` / `id` present in prefix
-- PATH snippet for session use via RemoteCall / shell helper
-
-**Out of scope:**
-- Substrate/ElleKit injection
-- launchd jailbreak plist persistence
-- AMFI-off permanent
+| Check | Meaning |
+|-------|--------|
+| `$PREFIX/usr/bin` exists | tree created |
+| `$PREFIX/usr/bin/jb27-ready` runs | seed ok |
+| full `bootstrap.tar` extracted | real tooling present |
+| survives reboot without re-exploit | **not claimed** |
