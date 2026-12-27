@@ -1,0 +1,20 @@
+{
+  "machine": "iPhone16,1",
+  "build": "24A446",
+  "version": "27.0.1",
+  "kernel_slide": "0x3d1d8000",
+  "kernel_base_fileset": "0xfffffff0441dc000",
+  "carrier": "socket",
+  "capabilities": {
+    "krw": true,
+    "sbx_escape": true,
+    "vfs": true,
+    "remote_call_springboard": true,
+    "ucred_write": false
+  },
+  "bootstrap": {
+    "preferred_prefix": "/var/jb",
+    "fallback_prefix": "/var/mobile/Documents/LaraJB",
+    "mode": "rootless-vfs"
+  }
+}
